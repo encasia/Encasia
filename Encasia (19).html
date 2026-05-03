@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encasia - Design your case. Carry your story.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background: #fff;
+        }
+
+        .top-bar {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        header {
+            background: #fff;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            border-bottom: 2px solid #000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            object-fit: contain;
+            border: 2px solid #000;
+        }
+
+        .logo-text h2 {
+            font-size: 1.6rem;
+            color: #000;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .logo-tagline {
+            font-size: 0.65rem;
+            color: #666;
+            letter-spacing: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover {
+            border-bottom: 2px solid #000;
+        }
+
+        .nav-cta {
+            background: #000;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 2px solid #000;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .hero {
+            background: #0a0a0a;
+            color: #fff;
+            text-align: center;
+            padding: 5rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 2px solid #fff;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .sub {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #aaa;
+            margin-top: 0.3rem;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #999;
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid #fff;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            background: #000;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255,255,255,0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid #fff;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .image-showcase {
+            background: #fafafa;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+            padding: 0;
+        }
+
+        .showcase-container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .showcase-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: none;
+            border-bottom: 2px solid #000;
+        }
+
+        .showcase-caption {
+            padding: 1rem;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            background: #fafafa;
+        }
+
+        @media (min-width: 769px) {
+            .image-showcase {
+                padding: 3rem 2rem;
+            }
+            
+            .showcase-container {
+                max-width: 1200px;
+            }
+            
+            .showcase-image {
+                border-radius: 20px;
+                border: 2px solid #ddd;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            
+            .showcase-image:hover {
+                transform: scale(1.01);
+                transition: transform 0.3s;
+            }
+        }
+
+        .why-section {
+            padding: 5rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .why-section h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .why-section .why-subtitle {
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .benefit-card {
+            padding: 2.5rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            transition: all 0.3s;
+            background: #fff;
+        }
+
+        .benefit-card:hover {
+            border-color: #000;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .how-section {
+            padding: 5rem 2rem;
+            background: #000;
+            color: #fff;
+            text-align: center;
+        }
+
+        .how-section h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .how-section .how-subtitle {
+            color: #aaa;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .steps-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #fff;
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .step-card h3 {
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+        }
+
+        .step-card p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .order-section {
+            padding: 5rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .order-section h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .order-section .order-subtitle {
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .order-form {
+            background: #fafafa;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 2px solid #e0e0e0;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #000;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #000;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fff;
+        }
+
+        .file-upload-area:hover {
+            border-color: #000;
+            background: #f9f9f9;
+        }
+
+        .file-upload-area input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            cursor: pointer;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .file-upload-label span {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-name {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .file-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .file-preview img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        .submit-btn {
+            background: #000;
+            color: #fff;
+            border: 2px solid #000;
+            padding: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            width: 100%;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .status-message {
+            display: none;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .status-message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: #fff;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 2px solid #222;
+        }
+
+        .footer-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            border: 2px solid #fff;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        footer h3 {
+            font-weight: 900;
+            margin-bottom: 0.3rem;
+        }
+
+        footer .footer-tagline {
+            color: #888;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        footer p {
+            color: #aaa;
+            margin: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero h1 .sub {
+                font-size: 1.4rem;
+            }
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav {
+                justify-content: center;
+            }
+            .order-form {
+                padding: 2rem 1.5rem;
+            }
+            .why-section h2,
+            .how-section h2,
+            .order-section h2 {
+                font-size: 2.2rem;
+            }
+            .hero {
+                padding: 3rem 1rem 2rem;
+            }
+            .hero-desc {
+                font-size: 1rem;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        ✦ CUSTOM PHONE CASES — DESIGNED BY YOU ✦
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="https://i.ibb.co/Z6CL0ztZ/retouch-2026050401425509.jpg" alt="Encasia Logo" class="logo-img">
+                <div class="logo-text">
+                    <h2>ENCASIA</h2>
+                    <div class="logo-tagline">Your Phone. Your Style. Your Case.</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#why">Why Encasia</a>
+                <a href="#how">How It Works</a>
+                <a href="#order" class="nav-cta">Design Your Case →</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">✦ CUSTOM DESIGN ✦</div>
+            <h1>Design your case.<br><span class="sub">Carry your story.</span></h1>
+            <p class="hero-desc">
+                At Encasia, we create custom phone cases made just for you. 
+                Add your photos, designs, or ideas — and turn your case into something personal.
+            </p>
+            <div class="hero-buttons">
+                <a href="#order" class="btn-primary">Start Designing →</a>
+                <a href="#how" class="btn-outline">How It Works</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="image-showcase">
+        <div class="showcase-container">
+            <img src="https://i.ibb.co/ksLMYRbZ/retouch-2026050401422252.jpg" 
+                 alt="Encasia Custom Case Design" 
+                 class="showcase-image">
+            <p class="showcase-caption">✦ Your Design Comes to Life ✦</p>
+        </div>
+    </section>
+
+    <section class="why-section" id="why">
+        <h2>Why Encasia?</h2>
+        <p class="why-subtitle">No bulk. No boring. Just your style.</p>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🎨</div>
+                <h3>Custom Designs for Everyone</h3>
+                <p>Your imagination is the limit. Upload your photos, artwork, or ideas — we bring them to life.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🛡️</div>
+                <h3>Durable Protection</h3>
+                <p>Strong, shock-absorbent materials that protect your phone without the bulk.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">✨</div>
+                <h3>Sleek, Premium Look</h3>
+                <p>High-quality printing with a flawless finish. Your case looks as good as it protects.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🤲</div>
+                <h3>Comfortable Everyday Use</h3>
+                <p>Perfect fit. Comfortable grip. Designed to feel great in your hand all day long.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-section" id="how">
+        <h2>How It Works</h2>
+        <p class="how-subtitle">Simple. Personal. Fast.</p>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Share Your Idea</h3>
+                <p>Upload your photos or describe your dream design. Anything you imagine, we can create.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>We Design It</h3>
+                <p>Our team crafts your custom case with care. We'll confirm the design before printing.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Delivered to You</h3>
+                <p>Your one-of-a-kind case arrives at your doorstep. Ready to carry your story.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-section" id="order">
+        <h2>Design Your Case</h2>
+        <p class="order-subtitle">Fill in the details, upload your photos, and send directly to our WhatsApp!</p>
+        
+        <form class="order-form" id="orderForm" onsubmit="submitOrder(event)">
+            <div class="form-group">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Your Phone Number *</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phoneModel">Your Phone Model *</label>
+                <input type="text" id="phoneModel" placeholder="e.g., iPhone 15 Pro, Samsung S24 Ultra, OnePlus 12..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="designDescription">Describe Your Design *</label>
+                <textarea id="designDescription" placeholder="Tell us what you want! Describe your design idea, colors, text, patterns — anything you imagine for your custom case..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Your Photos / Designs *</label>
+                <div class="file-upload-area" id="fileUploadArea">
+                    <label for="designPhotos" class="file-upload-label">
+                        <span>📁</span>
+                        Click to Upload Photos
+                    </label>
+                    <input type="file" id="designPhotos" accept="image/*" multiple onchange="handleFileSelect(event)">
+                    <div class="file-name" id="fileNameDisplay">No files selected</div>
+                </div>
+                <div class="file-preview" id="filePreview"></div>
+                <small style="color: #666; display: block; margin-top: 0.5rem;">
+                    After submitting, you'll be redirected to WhatsApp. Send your photos directly in the chat!
+                </small>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                📱 Continue to WhatsApp →
+            </button>
+            <div class="status-message" id="statusMessage"></div>
+        </form>
+    </section>
+
+    <footer>
+        <img src="https://i.ibb.co/Z6CL0ztZ/retouch-2026050401425509.jpg" alt="Encasia Logo" class="footer-logo">
+        <h3>ENCASIA</h3>
+        <div class="footer-tagline">Your Phone. Your Style. Your Case.</div>
+        <p>Custom phone cases made just for you.</p>
+        <p>📞 +91 8547994570 | ✉️ encasia0phonecase@gmail.com</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; color: #666;">&copy; 2026 Encasia. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let selectedFiles = [];
+
+        function handleFileSelect(event) {
+            selectedFiles = Array.from(event.target.files);
+            const fileNameDisplay = document.getElementById('fileNameDisplay');
+            const filePreview = document.getElementById('filePreview');
+            
+            if (selectedFiles.length === 0) {
+                fileNameDisplay.textContent = 'No files selected';
+                filePreview.innerHTML = '';
+            } else {
+                const fileNames = selectedFiles.map(f => f.name).join(', ');
+                fileNameDisplay.textContent = `📎 ${selectedFiles.length} file(s) selected: ${fileNames}`;
+                
+                filePreview.innerHTML = '';
+                selectedFiles.forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        filePreview.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const phoneModel = document.getElementById('phoneModel').value.trim();
+            const designDescription = document.getElementById('designDescription').value.trim();
+
+            if (!name || !phone || !phoneModel || !designDescription) {
+                alert('Please fill in all required fields marked with *');
+                return;
+            }
+
+            if (selectedFiles.length === 0) {
+                alert('Please upload at least one design photo or reference image');
+                return;
+            }
+
+            let message = `🌟 *NEW CUSTOM CASE ORDER* 🌟%0A%0A`;
+            message += `👤 *Name:* ${name}%0A`;
+            message += `📞 *Phone:* ${phone}%0A`;
+            message += `📱 *Phone Model:* ${phoneModel}%0A%0A`;
+            message += `📝 *Design Description:*%0A${designDescription}%0A%0A`;
+            message += `🖼️ *Photos:* ${selectedFiles.length} photo(s) ready to share%0A`;
+            message += `%0A📸 *Please send your photos in this chat after sending this message.*%0A%0A`;
+            message += `✅ *Please confirm this order and share:*%0A`;
+            message += `  • Price quote%0A`;
+            message += `  • Estimated delivery time%0A`;
+            message += `  • Payment details%0A%0A`;
+            message += `Thank you! 🙏`;
+
+            const phoneNumber = '918547994570';
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+
+            const statusMessage = document.getElementById('statusMessage');
+            statusMessage.textContent = '✅ Opening WhatsApp... Send your photos in the chat!';
+            statusMessage.className = 'status-message success';
+            statusMessage.style.display = 'block';
+
+            window.open(whatsappURL, '_blank');
+
+            setTimeout(() => {
+                document.getElementById('orderForm').reset();
+                selectedFiles = [];
+                document.getElementById('fileNameDisplay').textContent = 'No files selected';
+                document.getElementById('filePreview').innerHTML = '';
+                statusMessage.style.display = 'none';
+            }, 2000);
+        }
+
+        document.getElementById('fileUploadArea').addEventListener('click', function(e) {
+            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') {
+                document.getElementById('designPhotos').click();
+            }
+        });
+    </script>
+</body>
+</html>
